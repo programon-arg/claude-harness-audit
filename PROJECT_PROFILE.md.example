@@ -1,0 +1,80 @@
+# Project Profile — <nombre del proyecto>
+
+> Generado por harness-audit en su primer run el <YYYY-MM-DD>.
+> Editable a mano. Re-generable diciendo "regenerá el perfil del harness".
+> Este archivo NO se versiona aparte — vive dentro de `.claude/skills/harness-audit/`.
+
+## Identidad
+
+- **Proyecto:** <nombre>
+- **Stack detectado:** <ej: Next.js 16 + Drizzle + Neon | Django + Postgres | Express + Prisma | Go + sqlc | Rust + sqlx>
+- **Memorias Claude (path absoluto):** <ej: ~/.claude/projects/-foo-bar/memory/ | n/a>
+
+## Capas del sistema (Auditor B)
+
+> Qué considera "el subsistema principal" en este proyecto. Si el proyecto no tiene un subsistema diferenciado, poner `none` y omitir el resto de esta sección.
+
+- **Nombre:** <ej: Agente embebido | API backend | Pipeline ETL | none>
+- **Carpetas principales:**
+  - <path>
+  - <path>
+- **Schema/modelo:** <paths del schema DB, si aplica>
+- **Tests:** <paths de tests E2E o unit, o `n/a`>
+- **Config cron/scheduled:** <ej: vercel.json#crons | crontab | k8s CronJob | n/a>
+- **Tool/handler registry:** <path del index donde se registran handlers, o `n/a`>
+- **Validators (Zod/Pydantic/etc):** <paths, o `n/a`>
+- **Enum de eventos críticos:** <path:campo del enum, o `n/a`>
+
+## Fuentes de verdad (Auditor C)
+
+- **Roadmap principal:** <ej: ROADMAP.md | docs/roadmap.md | n/a>
+- **Estado del proyecto:** <ej: PROJECT_STATUS.md | n/a — debe contener campo "Última actualización: YYYY-MM-DD" si existe>
+- **Changelog:** <ej: CHANGELOG.md | n/a>
+- **Documentación interna principal:** <ej: content/docs/ | docs/ | n/a>
+- **Mapeos doc ↔ código** (espejos a validar — un par por línea):
+  - `<doc_subpath>` ↔ `<code_subpath>`
+  - Ej: `content/docs/api/**` ↔ `src/app/api/v1/**`
+  - Ej: `docs/data-model/**` ↔ `src/db/schema/**`
+
+## Reglas de negocio / archivos especiales
+
+> Cualquier doc que enuncie reglas que el código debe cumplir (validators, constraints, defaults).
+
+- <path o `n/a`>
+- ...
+
+## Patrones legacy a detectar
+
+- **Extensiones/sufijos prohibidos:** `.bak`, `.old`, `_v2`, `_old`, `temp_` (defaults — ajustar si el proyecto usa otros)
+- **Paths excluidos del escaneo:** `node_modules`, `.next`, `dist`, `build`, `coverage`, `.git`
+- **Dirs legacy esperados:** <ej: `.agents/` (legacy), `_archive/`, o `none`>
+
+## Scripts del proyecto
+
+- **Carpeta de scripts ad-hoc:** <ej: src/db/scripts/ | scripts/ | n/a>
+- **Threshold de "huérfano" (días sin uso):** 60
+
+## Hooks y DoD declarados
+
+> Detectores de Auditor D usan esto para cross-check entre lo declarado en CLAUDE.md y lo realmente enforzado.
+
+- **DoD items declarados en CLAUDE.md:**
+  - <ej: lint verde sobre archivos modificados>
+  - <ej: typecheck verde>
+  - <ej: ROADMAP actualizado al cerrar fase>
+  - <ej: tests E2E del flujo afectado pasan en CI>
+- **Hooks activos (`.claude/hooks/`):**
+  - <nombre del script> → enforza <qué DoD item>
+  - ...
+
+## Memorias relevantes
+
+- **Path absoluto:** <copiado de la sección Identidad>
+- **Threshold de edad (Auditor A):** 90 días
+- **Threshold de staleness para feedback (Auditor D §4):** 180 días
+
+## Notas del proyecto
+
+> Cualquier contexto que el LLM debe tener al auditar este proyecto pero que no entra en las categorías anteriores. Editable a mano.
+
+- ...
